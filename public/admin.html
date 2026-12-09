@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin | Up To You Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <script src="/vendor/html5-qrcode.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'" defer></script>
+</head>
+<body>
+  <!-- Auth Gate Lock -->
+  <div id="authGate" class="auth-gate">
+    <div class="auth-spinner" aria-hidden="true"></div>
+    <p style="font-weight: 700; color: var(--espresso); font-size: 15px;">Memverifikasi sesi login admin...</p>
+    <small style="color: var(--text-muted); font-size: 13px;">Mengalihkan ke halaman login jika belum masuk.</small>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-brand-icon" aria-hidden="true">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
+        </span>
+        <span class="sidebar-brand-text">
+          <strong>UP TO YOU</strong>
+          <small>ADMIN &amp; KASIR</small>
+        </span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Admin">
+        <button type="button" class="nav-item active" data-tab="dashboard">
+          <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+          <span class="nav-label-long">Dashboard</span><span class="nav-label-mobile">Beranda</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="cashier">
+          <span class="icon qr-viewfinder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="6" y="6" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="14" y="6" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="6" y="14" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="12" y="12" width="2" height="2" fill="currentColor"/>
+              <rect x="16" y="15" width="2" height="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="nav-label-long">Kasir &amp; Pemindai QR</span><span class="nav-label-mobile">Kasir</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="member-form">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+          <span class="nav-label-long">Tambah Member</span><span class="nav-label-mobile">Tambah</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="members">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-label-long">Daftar Member</span><span class="nav-label-mobile">Member</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <strong id="adminDisplayName">Administrator</strong>
+          <span id="adminDisplayEmail">-</span>
+        </div>
+        <button type="button" id="logoutBtn" class="nav-item nav-logout">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka menu">
+            <span class="icon"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+          </button>
+          <h1 id="topbarTitle" class="topbar-title">Dashboard Utama</h1>
+          <div class="mobile-header-brand" aria-label="Up To You Admin dan Kasir">
+            <span class="mobile-header-mark" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
+            <span class="mobile-header-text"><strong>UP TO YOU</strong><small>ADMIN &amp; KASIR</small></span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button type="button" id="quickCashierBtn" class="btn btn-accent btn-sm">
+            <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+            Buka Kasir
+          </button>
+          <button type="button" id="mobileLogoutBtn" class="mobile-logout-btn" aria-label="Keluar">Keluar</button>
+          <span class="status-pill"><span class="status-dot-live"></span> Terhubung</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- TAB 1: IKHTISAR -->
+        <section id="tab-dashboard">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <div>
+              <p class="eyebrow">RINGKASAN OPERASIONAL</p>
+              <h2>Ikhtisar Kedai</h2>
+              <p class="sub">Pantau statistik member, penjualan cup, penukaran reward, dan aktivitas transaksi.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="exportTxCsvBtn" class="btn btn-outline btn-sm">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                Export CSV
+              </button>
+              <button type="button" id="refreshDashboardBtn" class="btn btn-primary btn-sm">
+                <span class="icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+                Perbarui
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4" style="margin-bottom: 24px;">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Member</span>
+                <span class="kpi-icon"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span></span>
+              </div>
+              <strong id="kpiMembers" class="kpi-value">—</strong>
+              <span id="kpiReadyMembersSub" class="kpi-sub">0 siap redeem</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Cup Terjual</span>
+                <span class="kpi-icon accent"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg></span></span>
+              </div>
+              <strong id="kpiCupsSold" class="kpi-value">—</strong>
+              <span id="kpiTxCountSub" class="kpi-sub">Memuat transaksi...</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Cup Ditukar</span>
+                <span class="kpi-icon success"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg></span></span>
+              </div>
+              <strong id="kpiCupsRedeemed" class="kpi-value">—</strong>
+              <span class="kpi-sub">Free cup diklaim member</span>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Poin Aktif</span>
+                <span class="kpi-icon accent"><span class="icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span></span>
+              </div>
+              <strong id="kpiActivePoints" class="kpi-value">—</strong>
+              <span class="kpi-sub">Akumulasi poin seluruh member</span>
+            </article>
+          </div>
+
+          <div class="card">
+            <div class="table-toolbar">
+              <div>
+                <p class="eyebrow">AKTIVITAS TERBARU</p>
+                <h3 style="font-size: 18px; font-weight: 800; color: var(--espresso);">Riwayat Transaksi Member</h3>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div class="filter-pills" role="group" aria-label="Filter transaksi">
+                  <button type="button" class="filter-pill active" data-tx-filter="all">Semua</button>
+                  <button type="button" class="filter-pill" data-tx-filter="purchase">Pembelian</button>
+                  <button type="button" class="filter-pill" data-tx-filter="redeem">Redeem</button>
+                </div>
+                <span id="dashboardTxBadge" class="badge badge-neutral">Memuat...</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Member</th>
+                    <th>Aktivitas</th>
+                    <th>Jumlah</th>
+                    <th>Perubahan Poin</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardTxBody">
+                  <tr><td colspan="5" class="empty-cell">Memuat transaksi...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: KASIR & SCAN QR -->
+        <section id="tab-cashier" class="hidden">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <div>
+              <p class="eyebrow">TRANSAKSI KASIR</p>
+              <h2>Kasir &amp; Pemindai QR</h2>
+              <p class="sub">Pindai kamera QR, unggah gambar QR, atau cari manual ID Member / Nama / No. WhatsApp.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Left: QR Scanner + Upload QR + Manual Search -->
+            <div class="card" style="display: flex; flex-direction: column; gap: 18px;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+                  <strong style="font-size: 15px; color: var(--espresso);">Pemindai QR Member</strong>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" id="uploadQrBtn" class="btn btn-outline btn-sm">Scan Gambar</button>
+                    <button type="button" id="toggleCameraBtn" class="btn btn-primary btn-sm">Aktifkan Kamera</button>
+                    <input type="file" id="qrFileInput" accept="image/*" class="hidden" />
+                  </div>
+                </div>
+                <div class="scanner-box">
+                  <div id="qrReader" class="hidden"></div>
+                  <div id="qrFileTempReader" class="hidden"></div>
+                  <div id="scannerPlaceholder" class="scanner-placeholder">
+                    <span class="icon qr-viewfinder-icon" style="width: 40px; height: 40px; color: var(--caramel);"><svg viewBox="0 0 24 24"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="6" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="6" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="14" width="4" height="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="12" y="12" width="2" height="2" fill="currentColor"/><rect x="16" y="15" width="2" height="2" fill="currentColor"/></svg></span>
+                    <p style="font-size: 13.5px;">Klik <strong>Aktifkan Kamera</strong> atau <strong>Scan Gambar</strong> untuk membaca QR kartu member.</p>
+                  </div>
+                </div>
+                <p id="scannerStatus" style="font-size: 12.5px; color: var(--text-muted); margin-top: 8px;">Kamera belum aktif.</p>
+              </div>
+
+              <hr style="border: none; border-top: 1px solid var(--border);" />
+
+              <div>
+                <label for="manualSearchInput" style="display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px;">
+                  Cari Manual (ID UTY / Nama / No. WA)
+                </label>
+                <form id="manualSearchForm" style="display: flex; gap: 10px;">
+                  <input id="manualSearchInput" class="input-control" type="text" placeholder="Ketik ID UTY-, nama, atau nomor WA..." />
+                  <button type="submit" class="btn btn-primary">Cari</button>
+                </form>
+                <div id="manualResults" class="manual-results hidden"></div>
+              </div>
+            </div>
+
+            <!-- Right: Active Member Transaction Panel -->
+            <div class="card">
+              <div id="cashierEmptyState" style="padding: 48px 16px; text-align: center; color: var(--text-muted);">
+                <span class="icon" style="width: 40px; height: 40px; margin-bottom: 10px; color: var(--caramel);"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                <h3 style="font-size: 17px; color: var(--espresso); margin-bottom: 6px;">Belum ada member dipilih</h3>
+                <p style="font-size: 14px;">Scan kartu QR member atau cari manual di sebelah kiri untuk memproses poin.</p>
+              </div>
+
+              <div id="cashierMemberPanel" class="hidden" style="display: flex; flex-direction: column; gap: 18px;">
+                <div class="member-tx-header">
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                      <span id="cashierMemberCode" class="badge badge-accent">UTY-XXX-XXXX</span>
+                      <button type="button" id="resetCashierMemberBtn" class="btn btn-ghost btn-sm" style="min-height: 26px; padding: 2px 8px; font-size: 11.5px;">Ganti Member</button>
+                    </div>
+                    <h3 id="cashierMemberName" style="font-size: 21px; font-weight: 800; color: var(--espresso);">-</h3>
+                    <p id="cashierMemberPhone" style="font-size: 13px; color: var(--text-muted);">-</p>
+                  </div>
+                  <div class="member-tx-points">
+                    <span>Saldo Poin</span>
+                    <strong id="cashierMemberPoints">0</strong>
+                  </div>
+                </div>
+
+                <div class="progress-wrap">
+                  <div class="progress-meta">
+                    <span id="cashierProgressLabel">Progress Free Cup</span>
+                    <span id="cashierRedeemBadge" class="badge badge-neutral">0 Free Cup tersedia</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="cashierProgressFill" class="progress-fill" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div id="cashierFeedback" class="inline-alert hidden" role="status"></div>
+
+                <!-- Action 1: Earn Points -->
+                <div class="tx-action-box">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <strong style="font-size: 15px; color: var(--espresso);">Pembelian Cup (Tambah Poin)</strong>
+                    <span class="badge badge-success">+10 poin / cup</span>
+                  </div>
+
+                  <div class="quick-chips">
+                    <button type="button" class="chip-btn" data-cup-preset="1">+1 Cup</button>
+                    <button type="button" class="chip-btn" data-cup-preset="2">+2 Cup</button>
+                    <button type="button" class="chip-btn" data-cup-preset="3">+3 Cup</button>
+                    <button type="button" class="chip-btn" data-cup-preset="5">+5 Cup</button>
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: end;">
+                    <div class="form-field">
+                      <label for="earnCupsInput">Jumlah Cup</label>
+                      <input id="earnCupsInput" class="input-control" type="number" min="1" max="100" value="1" />
+                    </div>
+                    <button type="button" id="btnEarnSubmit" class="btn btn-success btn-block">
+                      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span>
+                      <span id="earnSubmitLabel">Tambah +10 Poin</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Action 2: Redeem Free Cup -->
+                <div class="tx-action-box">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <strong style="font-size: 15px; color: var(--espresso);">Klaim Reward (Redeem)</strong>
+                    <span class="badge badge-accent">-100 poin / free cup</span>
+                  </div>
+
+                  <div style="display: grid; grid-template-columns: 120px 1fr; gap: 10px; align-items: end;">
+                    <div class="form-field">
+                      <label for="redeemCupsInput">Free Cup</label>
+                      <input id="redeemCupsInput" class="input-control" type="number" min="1" max="20" value="1" />
+                    </div>
+                    <button type="button" id="btnRedeemSubmit" class="btn btn-accent btn-block">
+                      <span class="icon"><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/></svg></span>
+                      <span id="redeemSubmitLabel">Tukar 1 Free Cup</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Recent 3 transactions for selected member -->
+                <div id="cashierMemberHistoryWrap" style="border-top: 1px solid var(--border); padding-top: 14px;">
+                  <p class="eyebrow" style="margin-bottom: 8px;">3 TRANSAKSI TERAKHIR MEMBER INI</p>
+                  <div id="cashierMemberHistoryList" style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--text-muted);">
+                    Memuat...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: TAMBAH / EDIT MEMBER -->
+        <section id="tab-member-form" class="hidden">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <div>
+              <p class="eyebrow">REGISTRASI KASIR</p>
+              <h2 id="memberFormHeading">Daftarkan Member Baru</h2>
+              <p class="sub">Akun member dan kartu QR digital akan langsung tersimpan tanpa memutus sesi admin.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <form id="memberForm" class="card" style="display: flex; flex-direction: column; gap: 16px;">
+              <input type="hidden" id="editMemberId" value="" />
+              <div class="form-grid">
+                <div class="form-field full">
+                  <label for="mfName">Nama Lengkap</label>
+                  <input id="mfName" class="input-control" type="text" required placeholder="Contoh: Nadia Putri" />
+                </div>
+                <div class="form-field">
+                  <label for="mfEmail">Email Login</label>
+                  <input id="mfEmail" class="input-control" type="email" required placeholder="nama@email.com" />
+                  <small id="mfEmailHint" class="hidden" style="font-size: 11.5px; color: var(--text-muted);">Email login akun member dikelola di Firebase Authentication.</small>
+                </div>
+                <div class="form-field">
+                  <label for="mfPhone">Nomor WhatsApp</label>
+                  <input id="mfPhone" class="input-control" type="tel" required placeholder="081234567890" />
+                </div>
+                <div class="form-field full">
+                  <label for="mfAddress">Alamat</label>
+                  <input id="mfAddress" class="input-control" type="text" required placeholder="Alamat domisili member" />
+                </div>
+                <div id="mfPasswordField" class="form-field full">
+                  <label for="mfPassword">Password Login Member</label>
+                  <div class="input-password-wrap">
+                    <input id="mfPassword" class="input-control" type="password" minlength="6" required placeholder="Minimal 6 karakter" />
+                    <button type="button" class="password-toggle" data-toggle-password="mfPassword" aria-label="Lihat password">
+                      <span class="icon"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="memberFormMessage" class="inline-alert hidden" role="status"></div>
+
+              <div style="display: flex; gap: 10px;">
+                <button type="submit" id="mfSubmitBtn" class="btn btn-primary" style="flex: 1;">
+                  <span class="icon"><svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg></span>
+                  <span id="mfSubmitLabel">Simpan Member</span>
+                </button>
+                <button type="button" id="mfCancelBtn" class="btn btn-outline hidden">Batal Edit</button>
+              </div>
+            </form>
+
+            <!-- Live Card Preview -->
+            <div class="card">
+              <div style="margin-bottom: 14px;">
+                <p class="eyebrow">PRATINJAU KARTU DIGITAL</p>
+                <h3 style="font-size: 18px; font-weight: 800; color: var(--espresso);">Kartu Member Up To You</h3>
+              </div>
+
+              <div class="card-preview-stage">
+                <div class="member-card-stack">
+                  <div id="formCardPreview" class="member-card-premium">
+                    <div class="mc-header">
+                      <div class="mc-brand">
+                        <span class="mc-brand-badge"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
+                        <span class="mc-brand-name">UP TO YOU<small>Your Choice, Your Taste</small></span>
+                      </div>
+                      <span class="mc-tier">MEMBER CARD</span>
+                    </div>
+                    <div class="mc-body">
+                      <div class="mc-info">
+                        <div class="mc-label">Card Holder</div>
+                        <div class="mc-name" id="previewCardName">Nama Pelanggan</div>
+                        <div class="mc-member-id" id="previewCardMemberId">ID: UTY-XXXX-XXXX</div>
+                      </div>
+                      <div class="mc-qr-box">
+                        <img id="previewCardQr" class="hidden" src="" alt="QR Member" />
+                        <span id="previewCardQrPlaceholder" class="mc-qr-placeholder">QR terbit setelah simpan</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="member-card-premium mc-back">
+                    <div class="mc-back-content">
+                      <div class="mc-back-topbar"></div>
+                      <div class="mc-back-grid">
+                        <div class="mc-back-column"><div class="mc-back-badge">BENEFIT MEMBER</div><ol class="mc-back-benefits"><li>Kumpulkan 10 poin setiap pembelian 1 cup.</li><li>Tukarkan 100 poin dengan 1 free cup.</li><li>Nikmati promo khusus member Up To You.</li></ol></div>
+                        <div class="mc-back-divider"></div>
+                        <div class="mc-back-column mc-back-rules"><ol><li>Kartu ini merupakan bukti keanggotaan di Kedai Up To You.</li><li>Kartu ini harus dibawa pada saat transaksi di kasir.</li><li>Tunjukkan kartu untuk mendapatkan dan menggunakan poin belanja.</li></ol></div>
+                      </div>
+                      <div class="mc-back-footer"><div class="mc-back-contact-info"><strong>INFORMATION &amp; CONTACT</strong><div><span class="mc-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.4 14.6L2.5 21l4.6-1.2A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 7.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.6.7c-.2.2-.3.4-.1.7.5 1 1.2 1.8 2.1 2.4.9.6 1.7.9 2.1 1 .3.1.5 0 .7-.2l.8-1c.2-.2.4-.3.7-.2l1.7.8c.3.1.5.3.5.5 0 .3-.1 1.2-.5 1.6-.4.5-1.1.9-1.8.9-.5 0-1.1-.1-1.8-.4-2.4-.9-4.2-3-5.1-4.4-.9-1.4-1.5-2.8-1.5-3.7 0-.7.3-1.2.5-1.6Z" fill="currentColor"/></svg></span><span>+62 878-8724-2409 (Admin)</span><i></i><span class="mc-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>@uptoyoucafe_id</span></div></div><div class="mc-back-tagline"><span>YOUR CHOICE, YOUR EXPERIENCE.</span></div></div>
+                      <span class="mc-back-serial">UPT-MEMBER-V1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="previewCardActions" class="hidden" style="display: flex; gap: 10px; width: 100%; max-width: 420px;">
+                  <button type="button" id="btnPrintFormCard" class="btn btn-accent" style="flex: 1;">Cetak Kartu</button>
+                  <button type="button" id="btnDownloadFormQr" class="btn btn-outline" style="flex: 1;">Unduh Kartu</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: DAFTAR MEMBER -->
+        <section id="tab-members" class="hidden">
+          <div class="section-header" style="margin-bottom: 20px;">
+            <div>
+              <p class="eyebrow">DATABASE PELANGGAN</p>
+              <h2>Semua Member</h2>
+              <p class="sub">Kelola data member, cek kartu QR, atau langsung proses transaksi ke kasir.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="exportMembersCsvBtn" class="btn btn-outline btn-sm">
+                <span class="icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+                Export CSV
+              </button>
+              <button type="button" id="refreshMembersBtn" class="btn btn-primary btn-sm">
+                <span class="icon"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></span>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                <input id="membersSearchInput" class="input-control" type="text" placeholder="Cari nama, ID UTY, email, atau WA..." />
+              </div>
+
+              <div class="filter-pills" role="group" aria-label="Filter member">
+                <button type="button" class="filter-pill active" data-member-filter="all">Semua</button>
+                <button type="button" class="filter-pill" data-member-filter="redeemable">Siap Redeem (&ge;100)</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Kontak</th>
+                    <th>Alamat</th>
+                    <th>Poin</th>
+                    <th>Gabung</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="membersTableBody">
+                  <tr><td colspan="6" class="empty-cell">Memuat data member...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Member Card Modal -->
+  <div id="cardModal" class="modal-backdrop hidden">
+    <div class="modal-panel" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3>Kartu Member Digital</h3>
+        <button type="button" id="closeCardModal" class="icon-btn" aria-label="Tutup">
+          <span class="icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+        </button>
+      </div>
+
+      <div style="display: flex; justify-content: center;">
+        <div class="member-card-stack">
+          <div id="modalMemberCard" class="member-card-premium">
+            <div class="mc-header">
+              <div class="mc-brand">
+                <span class="mc-brand-badge"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
+                <span class="mc-brand-name">UP TO YOU<small>Your Choice, Your Taste</small></span>
+              </div>
+              <span class="mc-tier">MEMBER CARD</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-info">
+                <div class="mc-label">Card Holder</div>
+                <div class="mc-name" id="modalCardName">-</div>
+                <div class="mc-member-id" id="modalCardMemberId">ID: UTY-XXXX-XXXX</div>
+              </div>
+              <div class="mc-qr-box">
+                <img id="modalCardQr" src="" alt="QR Member" />
+              </div>
+            </div>
+          </div>
+
+          <div class="member-card-premium mc-back">
+            <div class="mc-back-content">
+              <div class="mc-back-topbar"></div>
+              <div class="mc-back-grid">
+                <div class="mc-back-column"><div class="mc-back-badge">BENEFIT MEMBER</div><ol class="mc-back-benefits"><li>Kumpulkan 10 poin setiap pembelian 1 cup.</li><li>Tukarkan 100 poin dengan 1 free cup.</li><li>Nikmati promo khusus member Up To You.</li></ol></div>
+                <div class="mc-back-divider"></div>
+                <div class="mc-back-column mc-back-rules"><ol><li>Kartu ini merupakan bukti keanggotaan di Kedai Up To You.</li><li>Kartu ini harus dibawa pada saat transaksi di kasir.</li><li>Tunjukkan kartu untuk mendapatkan dan menggunakan poin belanja.</li></ol></div>
+              </div>
+              <div class="mc-back-footer"><div class="mc-back-contact-info"><strong>INFORMATION &amp; CONTACT</strong><div><span class="mc-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.7 9.7 0 0 0-8.4 14.6L2.5 21l4.6-1.2A9.8 9.8 0 1 0 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.1 7.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.6.7c-.2.2-.3.4-.1.7.5 1 1.2 1.8 2.1 2.4.9.6 1.7.9 2.1 1 .3.1.5 0 .7-.2l.8-1c.2-.2.4-.3.7-.2l1.7.8c.3.1.5.3.5.5 0 .3-.1 1.2-.5 1.6-.4.5-1.1.9-1.8.9-.5 0-1.1-.1-1.8-.4-2.4-.9-4.2-3-5.1-4.4-.9-1.4-1.5-2.8-1.5-3.7 0-.7.3-1.2.5-1.6Z" fill="currentColor"/></svg></span><span>+62 878-8724-2409 (Admin)</span><i></i><span class="mc-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>@uptoyoucafe_id</span></div></div><div class="mc-back-tagline"><span>YOUR CHOICE, YOUR EXPERIENCE.</span></div></div>
+              <span class="mc-back-serial">UPT-MEMBER-V1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btnDownloadModalQr" class="btn btn-outline">Unduh Kartu</button>
+        <button type="button" id="btnPrintModalCard" class="btn btn-accent">Cetak Kartu</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
