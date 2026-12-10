@@ -664,31 +664,6 @@ tbody tr:hover td {
   min-height: 250px;
 }
 
-#tab-member-form > .grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-#tab-member-form > .grid-2 > *,
-#memberForm .form-grid,
-#memberForm .form-field,
-#memberForm .input-control {
-  min-width: 0;
-}
-
-#memberForm .form-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-#memberForm .input-control {
-  width: 100%;
-}
-
-@media (max-width: 900px) {
-  #tab-member-form > .grid-2 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 #tab-card .member-card-stack > .member-card-summary,
 #tab-card .member-card-stack > .mc-back,
 #tab-member-form .card-preview-stage .member-card-stack > .member-card-summary,
