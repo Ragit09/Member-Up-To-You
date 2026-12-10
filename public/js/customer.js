@@ -16,7 +16,6 @@ import {
 import { auth, db, generateQrDataUrl } from "./firebase.js";
 import {
   bindPasswordToggles,
-  downloadDataUrl,
   escapeHtml,
   formatTimestamp,
   showToast,
@@ -30,7 +29,7 @@ let currentMemberId = null;
 let currentQrDataUrl = "";
 
 const TAB_TITLES = {
-  dashboard: "Dashboard",
+  dashboard: "Dashboard Utama",
   card: "Kartu Digital",
   rewards: "Reward Saya",
   profile: "Profil & Password",
@@ -176,6 +175,7 @@ function renderMemberProfile({ memberId, name, email, phone, address, points }) 
   // Desktop Card
   document.getElementById("desktopMemberName").textContent = name;
   document.getElementById("desktopMemberId").textContent = `ID Card: ${memberId}`;
+  document.getElementById("desktopMemberPoints").textContent = points.toLocaleString("id-ID");
   document.getElementById("desktopMemberQr").src = currentQrDataUrl;
 
   // Summary Card
@@ -247,11 +247,6 @@ brightQrModal.addEventListener("click", (e) => {
   if (e.target === brightQrModal) brightQrModal.classList.add("hidden");
 });
 
-// document.getElementById("downloadMyQrBtn").addEventListener("click", () => {
-//   if (!currentQrDataUrl) return;
-//   downloadDataUrl(currentQrDataUrl, `${currentMemberId || "member"}-qr.png`);
-// });
-
 function createMemberCardSheet() {
   const summary = document.querySelector(".member-card-summary");
   const back = document.querySelector(".member-card-stack .mc-back");
@@ -274,37 +269,6 @@ function createMemberCardSheet() {
   document.body.appendChild(sheet);
   return sheet;
 }
-
-async function downloadMemberCard() {
-  if (!currentMemberId) return;
-
-  const sheet = createMemberCardSheet();
-  if (!sheet) return;
-
-  sheet.classList.add("is-download-clone");
-
-  try {
-    if (typeof window.html2canvas !== "function") {
-      throw new Error("html2canvas tidak dimuat");
-    }
-
-    const canvas = await window.html2canvas(sheet, {
-      scale: 2,
-      backgroundColor: "#ffffff",
-      useCORS: true,
-      logging: false,
-    });
-
-    downloadDataUrl(canvas.toDataURL("image/png", 1), `${currentMemberId}-kartu-member.png`);
-  } catch (err) {
-    console.error(err);
-    showToast("Kartu belum dapat diunduh. Silakan gunakan Cetak Kartu.", "error");
-  } finally {
-    sheet.remove();
-  }
-}
-
-document.getElementById("downloadMyQrBtn").addEventListener("click", downloadMemberCard);
 
 function printMemberCard() {
   const sheet = createMemberCardSheet();
@@ -380,8 +344,5 @@ document.getElementById("openSummaryBrightQrBtn").addEventListener("click", () =
 });
 
 document.getElementById("printSummaryCardBtn").addEventListener("click", printMemberCard);
-document.getElementById("downloadSummaryQrBtn").addEventListener("click", downloadMemberCard);
 
 document.getElementById("desktopPassQrBtn").addEventListener("click", () => brightQrModal.classList.remove("hidden"));
-
-// Listener download QR lama dinonaktifkan; unduhan kartu ditangani oleh downloadMemberCard.

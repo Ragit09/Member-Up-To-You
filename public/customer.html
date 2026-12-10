@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Dashboard Member | Up To You Coffee</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/dashboard.css" />
-  <script src="/vendor/html2canvas.min.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -74,7 +74,7 @@
           <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka menu">
             <span class="icon"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
           </button>
-          <h1 id="topbarTitle" class="topbar-title">Dashboard</h1>
+          <h1 id="topbarTitle" class="topbar-title">Dashboard Utama</h1>
           <div class="mobile-header-brand" aria-label="Up To You Member">
             <span class="mobile-header-mark" aria-hidden="true"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
             <span class="mobile-header-text"><strong>UP TO YOU</strong><small>MEMBER</small></span>
@@ -224,7 +224,6 @@
               <button type="button" id="copySummaryCodeBtn" class="btn btn-outline">Salin ID Member</button>
               <button type="button" id="openSummaryBrightQrBtn" class="btn btn-primary">Perbesar QR untuk Scan</button>
               <button type="button" id="printSummaryCardBtn" class="btn btn-primary">Cetak Kartu</button>
-              <button type="button" id="downloadSummaryQrBtn" class="btn btn-accent">Unduh Kartu</button>
             </div>
           </div>
         </section>
@@ -241,19 +240,20 @@
 
           <div class="card" style="display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 36px 24px;">
             <div class="member-card-stack">
-              <div class="member-card-premium">
-                <div class="mc-header">
-                  <div class="mc-brand">
+              <div class="member-card-summary">
+                <div class="member-card-summary-header">
+                  <div class="member-card-summary-brand">
                     <span class="mc-brand-badge"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
                     <span class="mc-brand-name">UP TO YOU<small>Your Choice, Your Taste</small></span>
                   </div>
                   <span class="mc-tier">MEMBER CARD</span>
                 </div>
-                <div class="mc-body">
+                <div class="member-card-summary-body">
                   <div class="mc-info">
                     <div class="mc-label">Card Holder</div>
                     <div class="mc-name" id="cardName">-</div>
                     <div class="mc-member-id" id="cardMemberId">ID: UTY-XXXX-XXXX</div>
+                    <div class="summary-card-status"><span class="status-dot-live"></span> Member Aktif</div>
                   </div>
                   <div class="mc-qr-box">
                     <img id="cardQrImg" src="" alt="QR Member" />
@@ -290,7 +290,6 @@
               <button type="button" id="copyCodeBtn" class="btn btn-outline">Salin ID Member</button>
               <button type="button" id="openBrightQrBtn" class="btn btn-primary">Perbesar QR untuk Scan</button>
               <button type="button" id="printMyCardBtn" class="btn btn-primary">Cetak Kartu</button>
-              <button type="button" id="downloadMyQrBtn" class="btn btn-accent">Unduh Kartu</button>
             </div>
           </div>
         </section>

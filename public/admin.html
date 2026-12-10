@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Dashboard Admin | Up To You Coffee</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -392,19 +393,20 @@
 
               <div class="card-preview-stage">
                 <div class="member-card-stack">
-                  <div id="formCardPreview" class="member-card-premium">
-                    <div class="mc-header">
-                      <div class="mc-brand">
+                  <div id="formCardPreview" class="member-card-summary">
+                    <div class="member-card-summary-header">
+                      <div class="member-card-summary-brand">
                         <span class="mc-brand-badge"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
                         <span class="mc-brand-name">UP TO YOU<small>Your Choice, Your Taste</small></span>
                       </div>
                       <span class="mc-tier">MEMBER CARD</span>
                     </div>
-                    <div class="mc-body">
+                    <div class="member-card-summary-body">
                       <div class="mc-info">
                         <div class="mc-label">Card Holder</div>
                         <div class="mc-name" id="previewCardName">Nama Pelanggan</div>
                         <div class="mc-member-id" id="previewCardMemberId">ID: UTY-XXXX-XXXX</div>
+                        <div class="summary-card-status"><span class="status-dot-live"></span> Member Aktif</div>
                       </div>
                       <div class="mc-qr-box">
                         <img id="previewCardQr" class="hidden" src="" alt="QR Member" />
@@ -429,7 +431,7 @@
 
                 <div id="previewCardActions" class="hidden" style="display: flex; gap: 10px; width: 100%; max-width: 420px;">
                   <button type="button" id="btnPrintFormCard" class="btn btn-accent" style="flex: 1;">Cetak Kartu</button>
-                  <button type="button" id="btnDownloadFormQr" class="btn btn-outline" style="flex: 1;">Unduh Kartu</button>
+                  <button type="button" id="btnExpandFormQr" class="btn btn-outline" style="flex: 1;">Perbesar QR</button>
                 </div>
               </div>
             </div>
@@ -504,19 +506,20 @@
 
       <div style="display: flex; justify-content: center;">
         <div class="member-card-stack">
-          <div id="modalMemberCard" class="member-card-premium">
-            <div class="mc-header">
-              <div class="mc-brand">
+          <div id="modalMemberCard" class="member-card-summary">
+            <div class="member-card-summary-header">
+              <div class="member-card-summary-brand">
                 <span class="mc-brand-badge"><span class="icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span></span>
                 <span class="mc-brand-name">UP TO YOU<small>Your Choice, Your Taste</small></span>
               </div>
               <span class="mc-tier">MEMBER CARD</span>
             </div>
-            <div class="mc-body">
+            <div class="member-card-summary-body">
               <div class="mc-info">
                 <div class="mc-label">Card Holder</div>
                 <div class="mc-name" id="modalCardName">-</div>
                 <div class="mc-member-id" id="modalCardMemberId">ID: UTY-XXXX-XXXX</div>
+                <div class="summary-card-status"><span class="status-dot-live"></span> Member Aktif</div>
               </div>
               <div class="mc-qr-box">
                 <img id="modalCardQr" src="" alt="QR Member" />
@@ -540,9 +543,24 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" id="btnDownloadModalQr" class="btn btn-outline">Unduh Kartu</button>
+        <button type="button" id="btnExpandModalQr" class="btn btn-outline">Perbesar QR</button>
         <button type="button" id="btnPrintModalCard" class="btn btn-accent">Cetak Kartu</button>
       </div>
+    </div>
+  </div>
+
+  <div id="adminQrZoomModal" class="modal-backdrop hidden">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="adminQrZoomTitle" style="max-width: 380px; align-items: center; text-align: center;">
+      <div class="modal-header" style="width: 100%;">
+        <h3 id="adminQrZoomTitle">QR Member</h3>
+        <button type="button" id="closeAdminQrZoom" class="icon-btn" aria-label="Tutup QR">
+          <span class="icon"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+        </button>
+      </div>
+      <div style="padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: #fff;">
+        <img id="adminQrZoomImage" src="" alt="QR Member" style="display: block; width: min(250px, 68vw); aspect-ratio: 1; object-fit: contain;" />
+      </div>
+      <strong id="adminQrZoomCode" style="font-size: 14px; color: var(--espresso);"></strong>
     </div>
   </div>
 

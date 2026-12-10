@@ -26,7 +26,6 @@ import { auth, db, firebaseConfig, generateQrDataUrl } from "./firebase.js";
 import {
   bindPasswordToggles,
   confirmDialog,
-  downloadDataUrl,
   escapeHtml,
   exportToCsv,
   formatTimestamp,
@@ -840,44 +839,50 @@ memberForm.addEventListener("submit", async (e) => {
 });
 
 function printCardElement(el) {
-  document.querySelectorAll(".print-target").forEach((n) => n.classList.remove("print-target"));
   const cardStack = el.closest(".member-card-stack") || el;
-  cardStack.classList.add("print-target");
-  window.print();
-  setTimeout(() => cardStack.classList.remove("print-target"), 500);
-}
-
-async function downloadCardElement(el, filename) {
-  const cardStack = el.closest(".member-card-stack") || el;
-  const clone = cardStack.cloneNode(true);
-  clone.style.cssText = "position:fixed;left:-9999px;top:0;width:864px;display:grid;grid-template-columns:420px 420px;gap:24px;flex-direction:unset;";
-  clone.querySelectorAll(".member-card-premium").forEach((card) => {
-    card.style.width = "420px";
-    card.style.height = "259px";
-  });
-  document.body.appendChild(clone);
-
-  try {
-    const module = await import("/vendor/html2canvas.js");
-    const html2canvas = module.default;
-    const canvas = await html2canvas(clone, {
-      scale: 2,
-      backgroundColor: null,
-      useCORS: true,
-      logging: false,
-    });
-    downloadDataUrl(canvas.toDataURL("image/png", 1), filename);
-  } finally {
-    clone.remove();
+  const backCard = cardStack.querySelector(".member-card-premium.mc-back");
+  if (!backCard) {
+    showToast("Sisi belakang kartu belum tersedia untuk dicetak.", "error");
+    return;
   }
+
+  const sheet = document.createElement("div");
+  sheet.className = "print-card-sheet is-print-target";
+
+  const frontClone = el.cloneNode(true);
+  frontClone.className = "member-card-summary member-card-sheet-card";
+  frontClone.removeAttribute("id");
+  const backClone = backCard.cloneNode(true);
+  backClone.className = "member-card-premium mc-back member-card-sheet-card";
+  sheet.append(frontClone, backClone);
+  sheet.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+  document.body.appendChild(sheet);
+
+  window.print();
+  setTimeout(() => sheet.remove(), 500);
 }
 
 document.getElementById("btnPrintFormCard").addEventListener("click", () => {
   printCardElement(document.getElementById("formCardPreview"));
 });
 
-document.getElementById("btnDownloadFormQr").addEventListener("click", async () => {
-  await downloadCardElement(document.getElementById("formCardPreview"), `${currentFormQr.code || "member"}-kartu-member.png`);
+function showAdminQrZoom(qr) {
+  if (!qr?.dataUrl) {
+    showToast("QR member belum tersedia.", "error");
+    return;
+  }
+
+  document.getElementById("adminQrZoomImage").src = qr.dataUrl;
+  document.getElementById("adminQrZoomCode").textContent = qr.code ? `ID Member: ${qr.code}` : "";
+  document.getElementById("adminQrZoomModal").classList.remove("hidden");
+}
+
+const adminQrZoomModal = document.getElementById("adminQrZoomModal");
+document.getElementById("btnExpandFormQr").addEventListener("click", () => showAdminQrZoom(currentFormQr));
+document.getElementById("btnExpandModalQr").addEventListener("click", () => showAdminQrZoom(currentModalQr));
+document.getElementById("closeAdminQrZoom").addEventListener("click", () => adminQrZoomModal.classList.add("hidden"));
+adminQrZoomModal.addEventListener("click", (event) => {
+  if (event.target === adminQrZoomModal) adminQrZoomModal.classList.add("hidden");
 });
 
 // ========================
@@ -1058,8 +1063,4 @@ cardModal.addEventListener("click", (e) => {
 
 document.getElementById("btnPrintModalCard").addEventListener("click", () => {
   printCardElement(document.getElementById("modalMemberCard"));
-});
-
-document.getElementById("btnDownloadModalQr").addEventListener("click", async () => {
-  await downloadCardElement(document.getElementById("modalMemberCard"), `${currentModalQr.code || "member"}-kartu-member.png`);
 });

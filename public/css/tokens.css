@@ -462,21 +462,23 @@ img {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  line-height: 1;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.05;
 }
 
 .mc-brand-name small {
-  font-size: 7.5px;
+  font-size: 9px;
   line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   color: rgba(255, 255, 255, 0.72);
 }
 
 .mc-brand-badge {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   background: rgba(201, 162, 63, 0.18);
   border: 1px solid rgba(201, 162, 63, 0.45);
   color: var(--gold-soft);
@@ -880,66 +882,23 @@ img {
   border-color: var(--border-strong);
 }
 
-/* Print Styles — Print ONLY the member card cleanly */
+/* Print the member card front and back on one sheet. */
 @media print {
   @page {
     size: A4 landscape;
-    margin: 10mm;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
   }
 
   body * {
     visibility: hidden !important;
-  }
-
-  .print-target,
-  .print-target * {
-    visibility: visible !important;
-  }
-
-  .print-target {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    width: 864px !important;
-    display: grid !important;
-    grid-template-columns: 420px 420px !important;
-    gap: 24px !important;
-    transform: translate(-50%, -50%) !important;
-    box-shadow: none !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-
-  .print-target .member-card-premium {
-    width: 420px !important;
-    height: 259px !important;
-    min-height: 259px !important;
-  }
-
-  .print-card-sheet {
-    display: none;
-  }
-
-  .print-card-sheet.is-download-clone {
-    position: fixed;
-    left: -9999px;
-    top: 0;
-    z-index: -1;
-    width: 864px;
-    height: 259px;
-    display: grid;
-    grid-template-columns: 420px 420px;
-    gap: 24px;
-    background: #fff;
-  }
-
-  .print-card-sheet .member-card-sheet-card {
-    width: 420px;
-    height: 259px;
-    min-height: 259px;
-    margin: 0;
-    border-radius: 20px;
-    box-sizing: border-box;
   }
 
   .print-card-sheet.is-print-target,
@@ -949,15 +908,190 @@ img {
 
   .print-card-sheet.is-print-target {
     position: fixed !important;
-    left: 50% !important;
     top: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    width: 864px !important;
-    height: 259px !important;
+    left: 50% !important;
+    width: 179.2mm !important;
+    height: 54mm !important;
     display: grid !important;
-    grid-template-columns: 420px 420px !important;
-    gap: 24px !important;
+    grid-template-columns: 85.6mm 85.6mm !important;
+    gap: 8mm !important;
+    transform: translate(-50%, -50%) !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-card-sheet .member-card-sheet-card {
+    box-sizing: border-box !important;
+    width: 85.6mm !important;
+    max-width: none !important;
+    height: 54mm !important;
+    min-height: 54mm !important;
+    margin: 0;
+    border-radius: 3mm !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-card-sheet.is-print-target .member-card-summary,
+  .print-card-sheet.is-print-target .member-card-premium {
+    background-color: #30201b !important;
+    color: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-brand-name,
+  .print-card-sheet.is-print-target .mc-name,
+  .print-card-sheet.is-print-target .mc-back-grid,
+  .print-card-sheet.is-print-target .mc-back-contact-info,
+  .print-card-sheet.is-print-target .mc-back-tagline {
+    color: #fff !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-tier,
+  .print-card-sheet.is-print-target .mc-member-id,
+  .print-card-sheet.is-print-target .mc-back-badge,
+  .print-card-sheet.is-print-target .mc-back-serial,
+  .print-card-sheet.is-print-target .mc-back-contact-info > strong {
+    color: #e6c46b !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-brand-name {
+    font-weight: 900 !important;
+  }
+
+  .print-card-sheet.is-print-target .member-card-premium.mc-back {
+    padding: 4mm 5mm !important;
+    overflow: hidden !important;
+  }
+
+  .print-card-sheet.is-print-target .member-card-premium.mc-back::before {
+    display: none !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-content {
+    grid-template-rows: 7mm minmax(0, 1fr) auto !important;
+    gap: 1.5mm !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-topbar {
+    width: 100% !important;
+    height: 7mm !important;
     background: #fff !important;
+    border-radius: 0.8mm !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2.5mm !important;
+    align-items: stretch !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-divider {
+    display: none !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-column {
+    gap: 1mm !important;
+    padding: 1mm !important;
+    border: 0.2mm solid rgba(230, 196, 107, 0.32) !important;
+    border-radius: 3mm !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-rules::before {
+    content: "PANDUAN KARTU";
+    display: block;
+    align-self: center;
+    padding: 1mm 2mm;
+    border: 0.2mm solid rgba(230, 196, 107, 0.4);
+    border-radius: 999px;
+    background: rgba(230, 196, 107, 0.12);
+    color: #e6c46b;
+    font-size: 6.5px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-badge {
+    padding: 1mm 2mm !important;
+    border: 0.2mm solid rgba(230, 196, 107, 0.4) !important;
+    background: rgba(230, 196, 107, 0.12) !important;
+    color: #f1d889 !important;
+    font-size: 6.5px !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-grid ol {
+    gap: 1mm !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-grid ol li {
+    grid-template-columns: 8px minmax(0, 1fr) !important;
+    gap: 1mm !important;
+    font-size: 6.7px !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-grid ol li::before {
+    color: #e6c46b !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-divider {
+    height: 100% !important;
+    background: rgba(230, 196, 107, 0.55) !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-contact-info > strong {
+    margin-bottom: 1mm !important;
+    font-size: 6px !important;
+  }
+
+  .print-card-sheet.is-print-target .member-card-premium.mc-back .mc-back-contact-info {
+    transform: none !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-contact-info > div {
+    gap: 2px !important;
+    font-size: 6px !important;
+    transform: translateY(-0.7mm) !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-contact-icon {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 11px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 11px !important;
+    height: 11px !important;
+    padding: 0 !important;
+    line-height: 0 !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-contact-icon svg {
+    display: block !important;
+    flex: 0 0 7px !important;
+    width: 7px !important;
+    height: 7px !important;
+    margin: 0 !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-tagline {
+    gap: 1mm !important;
+    font-size: 6px !important;
+    line-height: 1 !important;
+  }
+
+  .print-card-sheet.is-print-target .member-card-premium.mc-back .mc-back-footer {
+    padding-top: 1.5mm !important;
+    border: none !important;
+    border-top: 0.2mm solid rgba(230, 196, 107, 0.42) !important;
+  }
+
+  .print-card-sheet.is-print-target .mc-back-serial {
+    display: none !important;
   }
 }
 
@@ -985,4 +1119,208 @@ img {
 
 .member-card-premium.mc-back .mc-back-tagline {
   margin-top: 0;
+}
+
+@media screen {
+  .member-card-premium .mc-brand-name {
+    font-weight: 900;
+  }
+
+  .member-card-premium.mc-back {
+    background: linear-gradient(135deg, #211310 0%, #3b231e 55%, #563229 100%) !important;
+  }
+
+  .member-card-premium.mc-back::before {
+    display: none;
+  }
+
+  .member-card-premium.mc-back .mc-back-content {
+    grid-template-rows: 30px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .member-card-premium.mc-back .mc-back-topbar {
+    height: 30px;
+    border-radius: 4px;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .member-card-premium.mc-back .mc-back-divider {
+    display: none;
+  }
+
+  .member-card-premium.mc-back .mc-back-column {
+    gap: 6px;
+    padding: 6px;
+    border: 1px solid rgba(230, 196, 107, 0.32);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .member-card-premium.mc-back .mc-back-rules::before {
+    content: "PANDUAN KARTU";
+    display: block;
+    align-self: center;
+    padding: 4px 8px;
+    border: 1px solid rgba(230, 196, 107, 0.4);
+    border-radius: 999px;
+    background: rgba(230, 196, 107, 0.12);
+    color: #e6c46b;
+    font-size: 8px;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .member-card-premium.mc-back .mc-back-badge {
+    padding: 4px 8px;
+    border: 1px solid rgba(230, 196, 107, 0.4);
+    background: rgba(230, 196, 107, 0.12);
+    color: #f1d889;
+    font-size: 8px;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid ol {
+    gap: 4px;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid ol li {
+    grid-template-columns: 11px minmax(0, 1fr);
+    gap: 3px;
+    font-size: 7.8px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid ol li::before {
+    color: #e6c46b;
+  }
+
+  .member-card-premium.mc-back .mc-back-footer {
+    gap: 4px;
+    padding-top: 7px;
+    border: 0;
+    border-top: 1px solid rgba(230, 196, 107, 0.42);
+  }
+
+  .member-card-premium.mc-back .mc-back-contact-info {
+    transform: none;
+  }
+
+  .member-card-premium.mc-back .mc-back-contact-info > strong {
+    margin-bottom: 3px;
+    color: #e6c46b;
+    font-size: 8px;
+  }
+
+  .member-card-premium.mc-back .mc-back-contact-info > div {
+    gap: 4px;
+    font-size: 8px;
+    transform: translateY(-2px);
+  }
+
+  .member-card-premium.mc-back .mc-contact-icon {
+    box-sizing: border-box;
+    flex: 0 0 15px;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .member-card-premium.mc-back .mc-contact-icon svg {
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin: 0;
+  }
+
+  .member-card-premium.mc-back .mc-back-tagline {
+    gap: 6px;
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .member-card-premium.mc-back .mc-back-serial {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .member-card-premium.mc-back {
+    padding: 14px 12px;
+  }
+
+  .member-card-premium.mc-back .mc-back-content {
+    grid-template-rows: 34px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .member-card-premium.mc-back .mc-back-topbar {
+    height: 34px;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid {
+    gap: 6px;
+  }
+
+  .member-card-premium.mc-back .mc-back-column {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 7px;
+  }
+
+  .member-card-premium.mc-back .mc-back-rules::before,
+  .member-card-premium.mc-back .mc-back-badge {
+    padding: 3px 4px;
+    font-size: 6.5px;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid ol {
+    gap: 3px;
+  }
+
+  .member-card-premium.mc-back .mc-back-grid ol li {
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 2px;
+    font-size: 6.4px;
+    line-height: 1.15;
+  }
+
+  .member-card-premium.mc-back .mc-back-footer {
+    gap: 3px;
+    padding-top: 5px;
+  }
+
+  .member-card-premium.mc-back .mc-back-contact-info > strong {
+    font-size: 7px;
+  }
+
+  .member-card-premium.mc-back .mc-back-contact-info > div {
+    gap: 2px;
+    font-size: 6.4px;
+  }
+
+  .member-card-premium.mc-back .mc-contact-icon {
+    flex-basis: 12px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .member-card-premium.mc-back .mc-contact-icon svg {
+    width: 8px;
+    height: 8px;
+  }
+
+  .member-card-premium.mc-back .mc-back-tagline {
+    gap: 4px;
+    font-size: 6.5px;
+  }
 }
